@@ -1,0 +1,17 @@
+firebase-debug.log
+*.log
+# Log Firebase & Debug
+firebase-debug.log
+firebase-debug.*.log
+.firebase/
+
+# Dependencies / Modul Node
+node_modules/
+
+# File Sistem Windows & Mac
+Thumbs.db
+.DS_Store
+
+# File Kunci Rahasia / Environment Variables
+.env
+*.local
