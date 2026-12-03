@@ -1,5 +1,6 @@
 {
   "hosting": {
+    "site": "zalsa-invitation",
     "public": ".",
     "ignore": [
       "firebase.json",
