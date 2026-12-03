@@ -107,6 +107,15 @@
             100% { transform: scaleY(1); }
         }
 
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .animate-bounce {
+            animation: bounce 1.5s infinite;
+        }
+
         /* Panel Dot Indicator */
         .panel-dot {
             width: 6px;
@@ -119,6 +128,22 @@
             background: white;
             width: 24px;
             border-radius: 3px;
+        }
+
+        /* Custom Scrollbar for Panel 6 */
+        article::-webkit-scrollbar {
+            width: 6px;
+        }
+        article::-webkit-scrollbar-track {
+            background: #1a1a1a;
+            border-radius: 10px;
+        }
+        article::-webkit-scrollbar-thumb {
+            background: #3a3a3a;
+            border-radius: 10px;
+        }
+        article::-webkit-scrollbar-thumb:hover {
+            background: #555;
         }
     </style>
 </head>
@@ -137,6 +162,42 @@
 
     <!-- MAIN APP FRAME -->
     <div class="w-full max-w-md h-full bg-black border-x border-igBorder relative flex flex-col shadow-2xl">
+
+        <!-- COVER OVERLAY WITH OPEN BUTTON -->
+        <div id="coverOverlay" class="absolute inset-0 z-50 bg-black flex items-center justify-center">
+            <div class="relative w-full h-full">
+                <!-- Background Image -->
+                <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=80" class="w-full h-full object-cover" alt="Wedding Cover">
+                
+                <!-- Dark Gradient Overlay -->
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-black/40"></div>
+                
+                <!-- Content -->
+                <div class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
+                    <!-- Wedding Ring Icon -->
+                    <div class="mb-4 animate-bounce">
+                        <i data-lucide="heart" class="w-16 h-16 text-rose-500 fill-rose-500"></i>
+                    </div>
+                    
+                    <!-- Title -->
+                    <span class="text-[11px] font-bold uppercase tracking-widest text-amber-400 mb-2" id="coverSubtitle">The Wedding Of</span>
+                    <h1 class="font-serif text-5xl font-bold text-white mb-2">Alex & Sofia</h1>
+                    <p class="text-sm text-slate-300 mb-6" id="coverDate">12 • 12 • 2026</p>
+                    
+                    <!-- Guest Name Box -->
+                    <div class="bg-zinc-900/80 backdrop-blur-md rounded-xl p-4 border border-igBorder/50 mb-8 max-w-xs w-full">
+                        <span class="text-[10px] uppercase tracking-wider text-igGray font-medium block mb-1" id="coverInvitedText">Dear</span>
+                        <h3 id="coverGuestName" class="text-base font-bold text-amber-300">Bapak/Ibu/Saudara/i</h3>
+                    </div>
+                    
+                    <!-- Open Button -->
+                    <button onclick="openInvitation()" class="group bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white font-bold px-8 py-4 rounded-full text-base shadow-2xl transition-all transform hover:scale-105 flex items-center gap-3">
+                        <i data-lucide="mail-open" class="w-5 h-5"></i>
+                        <span id="openButtonText">Open Invitation</span>
+                    </button>
+                </div>
+            </div>
+        </div>
 
         <!-- TOP INSTAGRAM HEADER -->
         <header class="sticky top-0 z-40 bg-black/95 backdrop-blur-md border-b border-igBorder/80 px-4 py-3 flex items-center justify-between">
@@ -166,7 +227,7 @@
             
             <!-- PANEL 1: COVER -->
             <div class="panel w-full h-full flex-shrink-0 overflow-y-auto no-scrollbar">
-                <article class="bg-black min-h-full flex flex-col">
+                <article class="bg-black min-h-full flex flex-col pb-24">
                     <!-- Post Header -->
                     <div class="flex items-center justify-between px-3.5 py-2.5">
                         <div class="flex items-center space-x-2.5">
@@ -224,81 +285,9 @@
                 </article>
             </div>
 
-            <!-- PANEL 2: COUPLE PROFILE -->
+            <!-- PANEL 2: GROOM PROFILE -->
             <div class="panel w-full h-full flex-shrink-0 overflow-y-auto no-scrollbar">
-                <article class="bg-black pt-4 pb-4 min-h-full">
-                    <div class="px-4 py-3 space-y-3">
-                        <div class="flex items-center justify-between">
-                            <div class="ig-story-ring p-[2px]">
-                                <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=250&q=80" class="w-20 h-20 rounded-full object-cover border-2 border-black" alt="Couple">
-                            </div>
-                            <div class="flex items-center space-x-6 text-center">
-                                <div>
-                                    <span class="font-bold text-base block text-white">6</span>
-                                    <span class="text-xs text-igGray">Post</span>
-                                </div>
-                                <div>
-                                    <span class="font-bold text-base block text-white">12.8k</span>
-                                    <span class="text-xs text-igGray">Followers</span>
-                                </div>
-                                <div>
-                                    <span class="font-bold text-base block text-white">450</span>
-                                    <span class="text-xs text-igGray">Following</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="space-y-1 text-xs">
-                            <div class="flex items-center space-x-1">
-                                <span class="font-bold text-sm text-white">Alex & Sofia</span>
-                                <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-igBlue fill-igBlue"></i>
-                            </div>
-                            <p class="text-slate-300">Wedding Journey of Alex & Sofia 💍✨</p>
-                            <p class="text-slate-300">December 12, 2026 • Jakarta, Indonesia</p>
-                            <a href="#" class="text-igBlue font-medium block">#AlexSofiaWedding2026</a>
-                        </div>
-
-                        <div class="flex items-center space-x-2 pt-1">
-                            <button onclick="showToast('Anda mengikuti akun ini')" class="flex-1 bg-igBlue hover:bg-blue-600 text-white font-semibold py-1.5 rounded-lg text-xs transition-all">Mengikuti</button>
-                            <button onclick="goToPanel(6)" class="flex-1 bg-zinc-900 hover:bg-zinc-800 text-white font-semibold py-1.5 rounded-lg text-xs border border-igBorder transition-all">Kirim Pesan</button>
-                        </div>
-                    </div>
-
-                    <div class="flex border-t border-igBorder mt-2">
-                        <div class="flex-1 py-2.5 text-center border-b-2 border-white flex justify-center items-center">
-                            <i data-lucide="grid" class="w-5 h-5 text-white"></i>
-                        </div>
-                        <div class="flex-1 py-2.5 text-center flex justify-center items-center text-igGray">
-                            <i data-lucide="user-square-2" class="w-5 h-5"></i>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-3 gap-0.5 pt-0.5">
-                        <div class="aspect-square bg-zinc-900 overflow-hidden">
-                            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=300&q=80" class="w-full h-full object-cover" alt="Joint 1">
-                        </div>
-                        <div class="aspect-square bg-zinc-900 overflow-hidden">
-                            <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=300&q=80" class="w-full h-full object-cover" alt="Joint 2">
-                        </div>
-                        <div class="aspect-square bg-zinc-900 overflow-hidden">
-                            <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=300&q=80" class="w-full h-full object-cover" alt="Joint 3">
-                        </div>
-                        <div class="aspect-square bg-zinc-900 overflow-hidden">
-                            <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=300&q=80" class="w-full h-full object-cover" alt="Joint 4">
-                        </div>
-                        <div class="aspect-square bg-zinc-900 overflow-hidden">
-                            <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=300&q=80" class="w-full h-full object-cover" alt="Joint 5">
-                        </div>
-                        <div class="aspect-square bg-zinc-900 overflow-hidden">
-                            <img src="https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=300&q=80" class="w-full h-full object-cover" alt="Joint 6">
-                        </div>
-                    </div>
-                </article>
-            </div>
-
-            <!-- PANEL 3: GROOM PROFILE -->
-            <div class="panel w-full h-full flex-shrink-0 overflow-y-auto no-scrollbar">
-                <article class="bg-black pt-4 pb-4 min-h-full">
+                <article class="bg-black pt-4 pb-24 min-h-full">
                     <div class="px-4 py-3 space-y-3">
                         <div class="flex items-center justify-between">
                             <div class="ig-story-ring p-[2px]">
@@ -325,9 +314,9 @@
                                 <span class="font-bold text-sm text-white">Alex Pratama, S.T.</span>
                                 <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-igBlue fill-igBlue"></i>
                             </div>
-                            <p class="text-slate-300">Groom • Architect & Creative Designer 📐</p>
-                            <p class="text-slate-300">Living my best life with @sofia_amanda ❤️</p>
-                            <a href="#" class="text-igBlue font-medium block">linktr.ee/alexpratama</a>
+                            <p class="text-slate-300">Putra dari:</p>
+                            <p class="text-slate-300 font-semibold">Bapak Budi Pratama & Ibu Siti Rahayu</p>
+                            <a href="#" class="text-igBlue font-medium block pt-1">linktr.ee/alexpratama</a>
                         </div>
 
                         <div class="flex items-center space-x-2 pt-1">
@@ -370,7 +359,7 @@
 
             <!-- PANEL 4: BRIDE PROFILE -->
             <div class="panel w-full h-full flex-shrink-0 overflow-y-auto no-scrollbar">
-                <article class="bg-black pt-4 pb-4 min-h-full">
+                <article class="bg-black pt-4 pb-24 min-h-full">
                     <div class="px-4 py-3 space-y-3">
                         <div class="flex items-center justify-between">
                             <div class="ig-story-ring p-[2px]">
@@ -397,9 +386,9 @@
                                 <span class="font-bold text-sm text-white">Sofia Amanda, S.Ked</span>
                                 <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-rose-500 fill-rose-500"></i>
                             </div>
-                            <p class="text-slate-300">Bride • Doctor & Lifestyle Enthusiast 🩺✨</p>
-                            <p class="text-slate-300">Soon to be Mrs. @alex_pratama 💍</p>
-                            <a href="#" class="text-igBlue font-medium block">linktr.ee/sofiaamanda</a>
+                            <p class="text-slate-300">Putri dari:</p>
+                            <p class="text-slate-300 font-semibold">Bapak Ahmad Santoso & Ibu Dewi Lestari</p>
+                            <a href="#" class="text-igBlue font-medium block pt-1">linktr.ee/sofiaamanda</a>
                         </div>
 
                         <div class="flex items-center space-x-2 pt-1">
@@ -442,7 +431,7 @@
 
             <!-- PANEL 5: EVENT DETAILS -->
             <div class="panel w-full h-full flex-shrink-0 overflow-y-auto no-scrollbar">
-                <article class="bg-black py-6 px-4 space-y-6 min-h-full">
+                <article class="bg-black py-6 px-4 space-y-6 min-h-full pb-24">
                     <div class="text-center space-y-2">
                         <i data-lucide="calendar-heart" class="w-10 h-10 text-amber-400 mx-auto"></i>
                         <h3 class="font-serif text-2xl font-bold text-white">Event Details</h3>
@@ -491,9 +480,100 @@
                 </article>
             </div>
 
-            <!-- PANEL 6: GIFT & RSVP -->
+            <!-- PANEL 5: COUPLE PROFILE -->
             <div class="panel w-full h-full flex-shrink-0 overflow-y-auto no-scrollbar">
-                <article class="bg-black py-5 px-4 space-y-5 min-h-full">
+                <article class="bg-black pt-4 pb-24 min-h-full">
+                    <div class="px-4 py-3 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div class="ig-story-ring p-[2px]">
+                                <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=250&q=80" class="w-20 h-20 rounded-full object-cover border-2 border-black" alt="Couple">
+                            </div>
+                            <div class="flex items-center space-x-6 text-center">
+                                <div>
+                                    <span class="font-bold text-base block text-white">12</span>
+                                    <span class="text-xs text-igGray">Post</span>
+                                </div>
+                                <div>
+                                    <span class="font-bold text-base block text-white">12.8k</span>
+                                    <span class="text-xs text-igGray">Followers</span>
+                                </div>
+                                <div>
+                                    <span class="font-bold text-base block text-white">450</span>
+                                    <span class="text-xs text-igGray">Following</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-1 text-xs">
+                            <div class="flex items-center space-x-1">
+                                <span class="font-bold text-sm text-white">Alex & Sofia</span>
+                                <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-igBlue fill-igBlue"></i>
+                            </div>
+                            <p class="text-slate-300">Wedding Journey of Alex & Sofia 💍✨</p>
+                            <p class="text-slate-300">December 12, 2026 • Jakarta, Indonesia</p>
+                            <a href="#" class="text-igBlue font-medium block">#AlexSofiaWedding2026</a>
+                        </div>
+
+                        <div class="flex items-center space-x-2 pt-1">
+                            <button onclick="showToast('Anda mengikuti akun ini')" class="flex-1 bg-igBlue hover:bg-blue-600 text-white font-semibold py-1.5 rounded-lg text-xs transition-all">Mengikuti</button>
+                            <button onclick="goToPanel(5)" class="flex-1 bg-zinc-900 hover:bg-zinc-800 text-white font-semibold py-1.5 rounded-lg text-xs border border-igBorder transition-all">Kirim Pesan</button>
+                        </div>
+                    </div>
+
+                    <div class="flex border-t border-igBorder mt-2">
+                        <div class="flex-1 py-2.5 text-center border-b-2 border-white flex justify-center items-center">
+                            <i data-lucide="grid" class="w-5 h-5 text-white"></i>
+                        </div>
+                        <div class="flex-1 py-2.5 text-center flex justify-center items-center text-igGray">
+                            <i data-lucide="user-square-2" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-0.5 pt-0.5">
+                        <div class="aspect-square bg-zinc-900 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=300&q=80" class="w-full h-full object-cover" alt="Joint 1">
+                        </div>
+                        <div class="aspect-square bg-zinc-900 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=300&q=80" class="w-full h-full object-cover" alt="Joint 2">
+                        </div>
+                        <div class="aspect-square bg-zinc-900 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=300&q=80" class="w-full h-full object-cover" alt="Joint 3">
+                        </div>
+                        <div class="aspect-square bg-zinc-900 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=300&q=80" class="w-full h-full object-cover" alt="Joint 4">
+                        </div>
+                        <div class="aspect-square bg-zinc-900 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=300&q=80" class="w-full h-full object-cover" alt="Joint 5">
+                        </div>
+                        <div class="aspect-square bg-zinc-900 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=300&q=80" class="w-full h-full object-cover" alt="Joint 6">
+                        </div>
+                        <div class="aspect-square bg-zinc-900 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=300&q=80" class="w-full h-full object-cover" alt="Joint 7">
+                        </div>
+                        <div class="aspect-square bg-zinc-900 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=300&q=80" class="w-full h-full object-cover" alt="Joint 8">
+                        </div>
+                        <div class="aspect-square bg-zinc-900 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1573495627361-d9b87960b12d?auto=format&fit=crop&w=300&q=80" class="w-full h-full object-cover" alt="Joint 9">
+                        </div>
+                        <div class="aspect-square bg-zinc-900 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=300&q=80" class="w-full h-full object-cover" alt="Joint 10">
+                        </div>
+                        <div class="aspect-square bg-zinc-900 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1612160808975-5346eb3b3fea?auto=format&fit=crop&w=300&q=80" class="w-full h-full object-cover" alt="Joint 11">
+                        </div>
+                        <div class="aspect-square bg-zinc-900 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1591604466107-ec97de577aff?auto=format&fit=crop&w=300&q=80" class="w-full h-full object-cover" alt="Joint 12">
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <!-- PANEL 6: GIFT & RSVP -->
+            <div class="panel w-full h-full flex-shrink-0">
+                <div class="h-full overflow-y-scroll pb-20">
+                    <article class="bg-black py-5 px-4 space-y-5">
                     <!-- Gift Section -->
                     <div class="text-center space-y-2">
                         <i data-lucide="gift" class="w-8 h-8 text-amber-400 mx-auto"></i>
@@ -545,7 +625,7 @@
                                     <option value="Tidak Hadir">Tidak Hadir</option>
                                     <option value="Ragu-ragu">Ragu-ragu</option>
                                 </select>
-                                <input type="number" id="paxCount" min="1" max="5" value="1" required placeholder="Pax" class="col-span-1 bg-black border border-igBorder rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-igBlue">
+                                <input type="number" id="paxCount" min="1" max="5" value="1" required placeholder="Jumlah" class="col-span-1 bg-black border border-igBorder rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-igBlue">
                             </div>
                             <div class="flex gap-2">
                                 <input type="text" id="rsvpMessage" placeholder="Tuliskan ucapan & doa..." required class="flex-1 bg-black border border-igBorder rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:border-igBlue">
@@ -558,11 +638,12 @@
                         <div class="space-y-2.5" id="commentList"></div>
                     </div>
                 </article>
+                </div>
             </div>
 
             <!-- PANEL 7: SPONSORED -->
             <div class="panel w-full h-full flex-shrink-0 overflow-y-auto no-scrollbar">
-                <article class="bg-zinc-950 p-6 space-y-4 min-h-full flex flex-col justify-center">
+                <article class="bg-zinc-950 p-6 space-y-4 min-h-full flex flex-col justify-center pb-24">
                     <div class="flex items-center justify-between border-b border-igBorder/60 pb-3">
                         <div class="flex items-center space-x-2.5">
                             <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-amber-500 via-rose-500 to-purple-600 p-[2px]">
@@ -592,7 +673,7 @@
         </div>
 
         <!-- PANEL DOT INDICATOR -->
-        <div class="absolute bottom-20 left-1/2 -translate-x-1/2 z-30 flex gap-2 bg-black/70 backdrop-blur-sm px-3 py-2 rounded-full">
+        <div class="absolute bottom-20 left-1/2 -translate-x-1/2 z-30 flex gap-1.5 bg-black/30 backdrop-blur-sm px-2 py-1 rounded-full">
             <div class="panel-dot active" data-panel="0"></div>
             <div class="panel-dot" data-panel="1"></div>
             <div class="panel-dot" data-panel="2"></div>
@@ -609,26 +690,26 @@
                 <span class="text-[9px] font-medium">Cover</span>
             </button>
             <button onclick="goToPanel(1)" class="flex flex-col items-center space-y-0.5 hover:text-igBlue transition-colors text-igGray" id="navBtn1">
-                <i data-lucide="users" class="w-6 h-6"></i>
-                <span class="text-[9px] font-medium">Couple</span>
-            </button>
-            <button onclick="goToPanel(2)" class="flex flex-col items-center space-y-0.5 hover:text-igBlue transition-colors text-igGray" id="navBtn2">
                 <i data-lucide="user" class="w-6 h-6"></i>
                 <span class="text-[9px] font-medium">Pria</span>
             </button>
-            <button onclick="goToPanel(3)" class="flex flex-col items-center space-y-0.5 hover:text-rose-400 transition-colors text-igGray" id="navBtn3">
+            <button onclick="goToPanel(2)" class="flex flex-col items-center space-y-0.5 hover:text-rose-400 transition-colors text-igGray" id="navBtn2">
                 <i data-lucide="user" class="w-6 h-6"></i>
                 <span class="text-[9px] font-medium">Wanita</span>
             </button>
-            <button onclick="goToPanel(4)" class="flex flex-col items-center space-y-0.5 hover:text-amber-400 transition-colors text-igGray" id="navBtn4">
+            <button onclick="goToPanel(3)" class="flex flex-col items-center space-y-0.5 hover:text-amber-400 transition-colors text-igGray" id="navBtn3">
                 <i data-lucide="calendar-heart" class="w-6 h-6"></i>
                 <span class="text-[9px] font-medium">Event</span>
+            </button>
+            <button onclick="goToPanel(4)" class="flex flex-col items-center space-y-0.5 hover:text-purple-400 transition-colors text-igGray" id="navBtn4">
+                <i data-lucide="users" class="w-6 h-6"></i>
+                <span class="text-[9px] font-medium">Couple</span>
             </button>
             <button onclick="goToPanel(5)" class="flex flex-col items-center space-y-0.5 hover:text-emerald-400 transition-colors text-igGray" id="navBtn5">
                 <i data-lucide="gift" class="w-6 h-6"></i>
                 <span class="text-[9px] font-medium">Gift</span>
             </button>
-            <button onclick="goToPanel(6)" class="flex flex-col items-center space-y-0.5 hover:text-purple-400 transition-colors text-igGray" id="navBtn6">
+            <button onclick="goToPanel(6)" class="flex flex-col items-center space-y-0.5 hover:text-rose-500 transition-colors text-igGray" id="navBtn6">
                 <i data-lucide="sparkles" class="w-6 h-6"></i>
                 <span class="text-[9px] font-medium">Order</span>
             </button>
@@ -668,13 +749,142 @@
         // GUEST NAME & INITIALIZATION
         // ============================================
         window.addEventListener('DOMContentLoaded', () => {
+            // Detect browser language
+            detectLanguageAndTranslate();
+            
             const urlParams = new URLSearchParams(window.location.search);
-            const guestName = urlParams.get('to') || "Bapak/Ibu/Saudara/i";
+            const guestName = urlParams.get('to') || getDefaultGuestName();
             document.getElementById('guestNameDisplay').innerText = guestName;
+            document.getElementById('coverGuestName').innerText = guestName;
             
             // Load comments dari Firebase dan listen for real-time updates
             loadCommentsFromFirebase();
         });
+
+        // ============================================
+        // LANGUAGE DETECTION & TRANSLATION
+        // ============================================
+        function detectLanguageAndTranslate() {
+            const userLang = navigator.language || navigator.userLanguage;
+            const lang = userLang.toLowerCase();
+            
+            // Translation object
+            const translations = {
+                id: {
+                    openButton: 'Buka Undangan',
+                    subtitle: 'Pernikahan',
+                    invitedText: 'Kepada Yth',
+                    defaultGuest: 'Bapak/Ibu/Saudara/i'
+                },
+                en: {
+                    openButton: 'Open Invitation',
+                    subtitle: 'The Wedding Of',
+                    invitedText: 'Dear',
+                    defaultGuest: 'Mr/Mrs/Ms'
+                },
+                es: {
+                    openButton: 'Abrir Invitación',
+                    subtitle: 'La Boda De',
+                    invitedText: 'Estimado/a',
+                    defaultGuest: 'Sr/Sra'
+                },
+                fr: {
+                    openButton: 'Ouvrir l\'Invitation',
+                    subtitle: 'Le Mariage De',
+                    invitedText: 'Cher/Chère',
+                    defaultGuest: 'M/Mme'
+                },
+                de: {
+                    openButton: 'Einladung Öffnen',
+                    subtitle: 'Die Hochzeit Von',
+                    invitedText: 'Liebe/r',
+                    defaultGuest: 'Herr/Frau'
+                },
+                ar: {
+                    openButton: 'افتح الدعوة',
+                    subtitle: 'حفل زفاف',
+                    invitedText: 'عزيزي',
+                    defaultGuest: 'السيد/السيدة'
+                },
+                zh: {
+                    openButton: '打开邀请函',
+                    subtitle: '婚礼',
+                    invitedText: '亲爱的',
+                    defaultGuest: '先生/女士'
+                },
+                ja: {
+                    openButton: '招待状を開く',
+                    subtitle: '結婚式',
+                    invitedText: '親愛なる',
+                    defaultGuest: '様'
+                },
+                ko: {
+                    openButton: '초대장 열기',
+                    subtitle: '결혼식',
+                    invitedText: '친애하는',
+                    defaultGuest: '님'
+                }
+            };
+            
+            // Determine which translation to use
+            let selectedLang = 'en'; // default English
+            
+            if (lang.startsWith('id')) selectedLang = 'id';
+            else if (lang.startsWith('es')) selectedLang = 'es';
+            else if (lang.startsWith('fr')) selectedLang = 'fr';
+            else if (lang.startsWith('de')) selectedLang = 'de';
+            else if (lang.startsWith('ar')) selectedLang = 'ar';
+            else if (lang.startsWith('zh')) selectedLang = 'zh';
+            else if (lang.startsWith('ja')) selectedLang = 'ja';
+            else if (lang.startsWith('ko')) selectedLang = 'ko';
+            
+            // Apply translation
+            const trans = translations[selectedLang];
+            document.getElementById('openButtonText').innerText = trans.openButton;
+            document.getElementById('coverSubtitle').innerText = trans.subtitle;
+            document.getElementById('coverInvitedText').innerText = trans.invitedText;
+            
+            // Store for later use
+            window.weddingLang = selectedLang;
+            window.weddingTrans = trans;
+        }
+
+        function getDefaultGuestName() {
+            if (window.weddingTrans) {
+                return window.weddingTrans.defaultGuest;
+            }
+            return 'Mr/Mrs/Ms';
+        }
+
+        // ============================================
+        // OPEN INVITATION FUNCTION
+        // ============================================
+        function openInvitation() {
+            const overlay = document.getElementById('coverOverlay');
+            const audio = document.getElementById('weddingAudio');
+            
+            // Hide overlay with fade animation
+            overlay.style.transition = 'opacity 0.6s ease-out';
+            overlay.style.opacity = '0';
+            
+            setTimeout(() => {
+                overlay.style.display = 'none';
+            }, 600);
+            
+            // Auto play music
+            audio.play().then(() => {
+                isPlaying = true;
+                const eqBars = document.getElementById('eqBars');
+                eqBars.classList.remove('opacity-40');
+            }).catch((err) => {
+                console.log('Audio autoplay prevented:', err);
+            });
+            
+            // Re-init icons after overlay removed
+            setTimeout(() => {
+                lucide.createIcons();
+            }, 700);
+        }
 
         // Panel Navigation
         const panelSlider = document.getElementById('panelSlider');
@@ -844,7 +1054,7 @@
                             id: key,
                             name: comment.name,
                             status: comment.status,
-                            pax: comment.pax + ' Pax',
+                            pax: comment.pax + ' Orang',
                             message: comment.message,
                             time: calculateTimeAgo(comment.timestamp)
                         });
@@ -943,7 +1153,7 @@
                 return;
             }
             
-            const name = document.getElementById("rsvpName").value.toLowerCase().replace(/\s+/g, '_');
+            const name = document.getElementById("rsvpName").value.trim();
             const status = document.getElementById("rsvpStatus").value;
             const pax = document.getElementById("paxCount").value;
             const message = document.getElementById("rsvpMessage").value;
